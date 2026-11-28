@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vladimir Kharlov — YouTube Thumbnail Designer</title>
+  <meta name="description" content="High-CTR YouTube thumbnail designer with 16+ years of graphic design experience. Custom concepts, mobile-first readability, and A/B test variations.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --surface: #131722;
+      --surface-2: #191f2e;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(255, 255, 255, 0.18);
+      --text: #f3f5f9;
+      --muted: #9aa3b2;
+      --accent: #ff3b3b;
+      --accent-soft: rgba(255, 59, 59, 0.14);
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.14);
+      --radius: 14px;
+      --max-w: 1120px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: radial-gradient(circle at 18% 0%, rgba(255, 59, 59, 0.08), transparent 42%),
+                  radial-gradient(circle at 85% 10%, rgba(59, 130, 246, 0.08), transparent 38%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(11, 13, 18, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+    }
+    .brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--border-hover);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--text); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: #e83232; }
+    .btn-secondary {
+      background: var(--surface-2);
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .btn-secondary:hover { border-color: var(--border-hover); background: #20273a; }
+
+    /* Hero */
+    .hero {
+      padding: 68px 0 46px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: #86efac;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      border: 1px solid rgba(34, 197, 94, 0.25);
+    }
+    .hero-badge .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 52px);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+      max-width: 780px;
+      margin-bottom: 18px;
+    }
+    .hero p {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 650px;
+      margin-bottom: 28px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+    .stat-val {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 2px;
+    }
+    .stat-lbl {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    section { padding: 48px 0; }
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .sec-head h2 {
+      font-size: clamp(24px, 3vw, 32px);
+      letter-spacing: -0.025em;
+      font-weight: 800;
+    }
+    .sec-head p {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 600px;
+      margin-top: 6px;
+    }
+    .sub-heading {
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin: 34px 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .sub-heading::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* Thumbnail Grid */
+    .thumb-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .thumb-grid.featured {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .thumb-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .thumb-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-hover);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+    .thumb-media {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #090b10;
+      overflow: hidden;
+    }
+    .thumb-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.25s ease;
+    }
+    .thumb-card:hover .thumb-media img {
+      transform: scale(1.02);
+    }
+    .thumb-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(11, 13, 18, 0.78);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #e5e7eb;
+    }
+    .thumb-meta {
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .thumb-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .thumb-niche {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .thumb-zoom {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* Analytics Grid */
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .analytics-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      cursor: pointer;
+      transition: border-color 0.18s ease;
+    }
+    .analytics-card:hover { border-color: var(--border-hover); }
+    .analytics-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .analytics-label {
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .ctr-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--green-soft);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.25);
+      white-space: nowrap;
+    }
+    .analytics-card img {
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .analytics-note {
+      margin-top: 16px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Pricing */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+    .price-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .price-card.highlight {
+      border-color: rgba(255, 59, 59, 0.45);
+      background: linear-gradient(180deg, rgba(255, 59, 59, 0.08), var(--surface) 45%);
+    }
+    .price-tag {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .price-card.highlight .price-tag { color: #fca5a5; }
+    .price-name {
+      font-size: 19px;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+    .price-num {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin: 10px 0 4px;
+    }
+    .price-desc {
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .addons-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .addons-box h3 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .addons-box p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .addon-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .addon-pill {
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .addon-pill span { color: #86efac; margin-left: 6px; }
+
+    /* Contact */
+    .contact-card {
+      background: linear-gradient(135deg, var(--surface-2), var(--surface));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .contact-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .contact-left img {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--border-hover);
+    }
+    .contact-left h2 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .contact-left p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 2px;
+    }
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    footer {
+      padding: 28px 0 44px;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+      border-top: 1px solid var(--border);
+      margin-top: 32px;
+    }
+
+    /* Lightbox Modal with YouTube Feed Preview */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(6, 8, 12, 0.88);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal.open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 920px;
+      background: var(--surface);
+      border: 1px solid var(--border-hover);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+    }
+    .modal-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-title { font-size: 15px; font-weight: 700; }
+    .modal-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tab-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .close-btn {
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .modal-body {
+      padding: 20px;
+      background: #0a0c10;
+      display: flex;
+      justify-content: center;
+    }
+    .modal-full img {
+      width: 100%;
+      max-height: 74vh;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+    .yt-sim {
+      display: none;
+      width: 100%;
+      max-width: 390px;
+      background: #0f0f0f;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 14px;
+      font-family: Roboto, Arial, sans-serif;
+    }
+    .yt-sim-label {
+      font-size: 11px;
+      color: #aaa;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .yt-card-img {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .yt-card-img img { width: 100%; height: 100%; object-fit: cover; }
+    .yt-time {
+      position: absolute;
+      right: 6px;
+      bottom: 6px;
+      background: rgba(0, 0, 0, 0.85);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
+    .yt-meta {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .yt-av {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #272727;
+      flex-shrink: 0;
+    }
+    .yt-vid-title {
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: #f1f1f1;
+    }
+    .yt-vid-sub {
+      font-size: 12px;
+      color: #aaa;
+      margin-top: 3px;
+    }
+
+    @media (max-width: 900px) {
+      .thumb-grid.featured, .pricing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stats-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .thumb-grid, .thumb-grid.featured, .analytics-grid, .pricing-grid { grid-template-columns: 1fr; }
+      .contact-card { padding: 22px; }
+      .contact-left { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <img src="assets/avatar.png" alt="Vladimir Kharlov">
+        <span>Vladimir Kharlov</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#portfolio">Portfolio</a>
+        <a href="#results">CTR Results</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="btn btn-primary" href="mailto:redqyb@gmail.com?subject=YouTube%20Thumbnail%20Project">Get in Touch</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-badge"><span class="dot"></span> Open for new YouTube channels &amp; agencies</div>
+      <h1>YouTube Thumbnails Built to Earn the Click.</h1>
+      <p>
+        Hi, I’m Vladimir — a graphic designer with 16 years of experience. I create clean, high-contrast thumbnails that help your videos stand out in the feed, averaging 5–7% CTR on client channels.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#portfolio">View Thumbnails</a>
+        <a class="btn btn-secondary" href="#pricing">Trial Thumbnail — $25</a>
+      </div>
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-val">16+ Years</div>
+          <div class="stat-lbl">Graphic design experience</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">5–7% CTR</div>
+          <div class="stat-lbl">Average on client channels</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">24–48 hrs</div>
+          <div class="stat-lbl">Fast, reliable turnaround</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">A/B Ready</div>
+          <div class="stat-lbl">Test &amp; Compare variations</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="portfolio">
+      <div class="sec-head">
+        <div>
+          <h2>Selected Thumbnails</h2>
+          <p>Click any thumbnail to inspect full-size details or preview how it reads in a mobile YouTube feed.</p>
+        </div>
+      </div>
+
+      <div class="sub-heading">English Market Showcase</div>
+      <div class="thumb-grid featured">
+        <div class="thumb-card" data-src="assets/bionic-hands.webp" data-title="$11,000 vs $33,000 — Tech Comparison" data-niche="Tech &amp; Product Reviews" data-yt="true">
+          <div class="thumb-media">
+            <img src="assets/bionic-hands.webp" alt="Bionic Hands Price Comparison Thumbnail">
+            <span class="thumb-badge">Tech / Reviews</span>
+          </div>
+          <div class="thumb-meta">
+            <div>
+              <div class="thumb-title">Is The Extra Cost Worth It?</div>
+              <div class="thumb-niche">Tech &amp; Product Comparisons</div>
+            </div>
+            <span class="thumb-zoom">Preview ↗</span>
+          </div>
+        </div>
+
+        <div class="thumb-card" data-src="assets/bad-dye-job.jpg" data-anim="assets/bad-dye-job-anim.webp" data-title="Bad Dye Job — Storytime &amp; Reaction" data-niche="Beauty &amp; Lifestyle" data-yt="true">
+          <div class="thumb-media">
+            <img src="assets/bad-dye-job.jpg" alt="Bad Dye Job Thumbnail">
+            <span class="thumb-badge">Beauty / Storytime</span>
+          </div>
+          <div class="thumb-meta">
+            <div>
+              <div class="thumb-title">Bad Dye Job</div>
+              <div class="thumb-niche">Reaction &amp; Storytelling</div>
+            </div>
+            <span class="thumb-zoom">Preview ↗</span>
+          </div>
+        </div>
+
+        <div class="thumb-card" data-src="assets/apartment-flip.jpg" data-title="From Basic to Luxury: Apartment Flip" data-niche="Real Estate &amp; DIY" data-yt="true">
+          <div class="thumb-media">
+            <img src="assets/apartment-flip.jpg" alt="Apartment Flip Renovation Thumbnail">
+            <span class="thumb-badge">Real Estate / DIY</span>
+          </div>
+          <div class="thumb-meta">
+            <div>
+              <div class="thumb-title">Apartment Flip Guide</div>
+              <div class="thumb-niche">Real Estate &amp; Renovation</div>
+            </div>
+            <span class="thumb-zoom">Preview ↗</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sub-heading">International Client Work (Non-English Channels)</div>
+      <div class="thumb-grid">
+        <div class="thumb-card" data-src="assets/nutrition-energy.jpg" data-title="Less Food, More Energy (Nutrition &amp; Biohacking)" data-niche="Health &amp; Biohacking" data-yt="true">
+          <div class="thumb-media">
+            <img src="assets/nutrition-energy.jpg" alt="Health and Nutrition Split Comparison Thumbnail" loading="lazy">
+            <span class="thumb-badge">Health / Nutrition</span>
+          </div>
+          <div class="thumb-meta">
+            <div>
+              <div class="thumb-title">Less Food, More Energy</div>
+              <div class="thumb-niche">Health &amp; Biohacking</div>
+            </div>
+            <span class="thumb-zoom">Preview ↗</span>
+          </div>
+        </div>
+
+        <div class="thumb-card" data-src="assets/crm-money.jpg" data-title="Hidden Cost / Bad Contractor Warning" data-niche="Business &amp; Finance" data-yt="true">
+          <div class="thumb-media">
+            <img src="assets/crm-money.jpg" alt="Business Finance Warning Thumbnail" loading="lazy">
+            <span class="thumb-badge">Business / Software</span>
+          </div>
+          <div class="thumb-meta">
+            <div>
+              <div class="thumb-title">Software &amp; Agency Cost Warning</div>
+              <div class="thumb-niche">Business &amp; Finance</div>
+            </div>
+            <span class="thumb-zoom">Preview ↗</span>
+          </div>
+        </div>
+
+        <div class="thumb-card" data-src="assets/good-habits.jpg" data-title="Good Habits — Stop Forcing It (Podcast Interview)" data-niche="Podcasts &amp; Self-Improvement" data-yt="true">
+          <div class="thumb-media">
+            <img src="assets/good-habits.jpg" alt="Podcast Interview Self Improvement Thumbnail" loading="lazy">
+            <span class="thumb-badge">Podcast / Interview</span>
+          </div>
+          <div class="thumb-meta">
+            <div>
+              <div class="thumb-title">Good Habits Interview</div>
+              <div class="thumb-niche">Podcasts &amp; Self-Improvement</div>
+            </div>
+            <span class="thumb-zoom">Preview ↗</span>
+          </div>
+        </div>
+
+        <div class="thumb-card" data-src="assets/remodel-problems.jpg" data-title="How Remodel Disasters Start" data-niche="Construction &amp; Renovation" data-yt="true">
+          <div class="thumb-media">
+            <img src="assets/remodel-problems.jpg" alt="Home Renovation Mistakes Thumbnail" loading="lazy">
+            <span class="thumb-badge">Renovation</span>
+          </div>
+          <div class="thumb-meta">
+            <div>
+              <div class="thumb-title">How Remodel Disasters Start</div>
+              <div class="thumb-niche">Construction &amp; Home Improvement</div>
+            </div>
+            <span class="thumb-zoom">Preview ↗</span>
+          </div>
+        </div>
+
+        <div class="thumb-card" data-src="assets/gravity-physics.jpg" data-title="Gravity &amp; Statistical Physics Explained" data-niche="Science &amp; Education" data-yt="true">
+          <div class="thumb-media">
+            <img src="assets/gravity-physics.jpg" alt="Physics Science Lecture Thumbnail" loading="lazy">
+            <span class="thumb-badge">Science / STEM</span>
+          </div>
+          <div class="thumb-meta">
+            <div>
+              <div class="thumb-title">Gravity &amp; Physics Breakdown</div>
+              <div class="thumb-niche">Science &amp; Education</div>
+            </div>
+            <span class="thumb-zoom">Preview ↗</span>
+          </div>
+        </div>
+
+        <div class="thumb-card" data-src="assets/friction-physics.jpg" data-title="Physics of Friction (Sports Diagram)" data-niche="STEM &amp; Sports Science" data-yt="true">
+          <div class="thumb-media">
+            <img src="assets/friction-physics.jpg" alt="Soccer Friction Physics Thumbnail" loading="lazy">
+            <span class="thumb-badge">Sports / Physics</span>
+          </div>
+          <div class="thumb-meta">
+            <div>
+              <div class="thumb-title">Physics of the Kick</div>
+              <div class="thumb-niche">STEM &amp; Explainer</div>
+            </div>
+            <span class="thumb-zoom">Preview ↗</span>
+          </div>
+        </div>
+
+        <div class="thumb-card" data-src="assets/math-course.jpg" data-title="Online Math Course Launch (UI Showcase)" data-niche="EdTech &amp; Online Courses" data-yt="true">
+          <div class="thumb-media">
+            <img src="assets/math-course.jpg" alt="Online Course UI Tablet Thumbnail" loading="lazy">
+            <span class="thumb-badge">EdTech / UI</span>
+          </div>
+          <div class="thumb-meta">
+            <div>
+              <div class="thumb-title">Math Course &amp; UI Preview</div>
+              <div class="thumb-niche">EdTech &amp; Tutorials</div>
+            </div>
+            <span class="thumb-zoom">Preview ↗</span>
+          </div>
+        </div>
+
+        <div class="thumb-card" data-src="assets/always-tired.jpg" data-title="Always Exhausted? Here's the Fix" data-niche="Health &amp; Psychology" data-yt="true">
+          <div class="thumb-media">
+            <img src="assets/always-tired.jpg" alt="Burnout and Fatigue Visual Metaphor Thumbnail" loading="lazy">
+            <span class="thumb-badge">Health / Burnout</span>
+          </div>
+          <div class="thumb-meta">
+            <div>
+              <div class="thumb-title">Always Exhausted?</div>
+              <div class="thumb-niche">Health &amp; Productivity</div>
+            </div>
+            <span class="thumb-zoom">Preview ↗</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="results">
+      <div class="sec-head">
+        <div>
+          <h2>Client Analytics (YouTube Studio)</h2>
+          <p>Real Reach tab screenshots from client channels (translated metrics shown above each card).</p>
+        </div>
+      </div>
+
+      <div class="analytics-grid">
+        <div class="analytics-card" data-src="assets/studio-planfakt-75.jpg" data-title="Software Product Review — 7.5% CTR (9.7K Impressions)">
+          <div class="analytics-top">
+            <span class="analytics-label">Software Product Review</span>
+            <span class="ctr-pill">7.5% CTR • 9.7K imp.</span>
+          </div>
+          <img src="assets/studio-planfakt-75.jpg" alt="YouTube Studio 7.5% CTR screenshot" loading="lazy">
+        </div>
+
+        <div class="analytics-card" data-src="assets/studio-funnel-72.jpg" data-title="Business Marketing Breakdown — 7.2% CTR (31.0K Impressions)">
+          <div class="analytics-top">
+            <span class="analytics-label">Business Marketing Breakdown</span>
+            <span class="ctr-pill">7.2% CTR • 31.0K imp.</span>
+          </div>
+          <img src="assets/studio-funnel-72.jpg" alt="YouTube Studio 7.2% CTR screenshot" loading="lazy">
+        </div>
+
+        <div class="analytics-card" data-src="assets/studio-bitrix-57.jpg" data-title="Software Tutorial (8 Hidden Features) — 5.7% CTR (17.7K Impressions)">
+          <div class="analytics-top">
+            <span class="analytics-label">Software Tutorial (8 Hidden Features)</span>
+            <span class="ctr-pill">5.7% CTR • 17.7K imp.</span>
+          </div>
+          <img src="assets/studio-bitrix-57.jpg" alt="YouTube Studio 5.7% CTR screenshot" loading="lazy">
+        </div>
+
+        <div class="analytics-card" data-src="assets/studio-pik-47.jpg" data-title="Real Estate &amp; Renovation Mistakes — 4.7% CTR (7.7K Impressions)">
+          <div class="analytics-top">
+            <span class="analytics-label">Real Estate &amp; Renovation Mistakes</span>
+            <span class="ctr-pill">4.7% CTR • 7.7K imp.</span>
+          </div>
+          <img src="assets/studio-pik-47.jpg" alt="YouTube Studio 4.7% CTR screenshot" loading="lazy">
+        </div>
+      </div>
+
+      <p class="analytics-note">
+        Happy to match your channel’s existing visual style — or help refresh it if you’re looking for a new look.
+      </p>
+    </section>
+
+    <section id="pricing">
+      <div class="sec-head">
+        <div>
+          <h2>Simple, Transparent Pricing</h2>
+          <p>Turnaround: 24–48 hours • Revisions included on every order.</p>
+        </div>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="price-card highlight">
+          <div>
+            <div class="price-tag">First Order</div>
+            <div class="price-name">Trial Thumbnail</div>
+            <div class="price-num">$25</div>
+            <div class="price-desc">Low-risk way to test my style, composition, and communication on one video.</div>
+          </div>
+          <a class="btn btn-primary" href="mailto:redqyb@gmail.com?subject=Trial%20Thumbnail%20(%2425)">Order Trial</a>
+        </div>
+
+        <div class="price-card">
+          <div>
+            <div class="price-tag">Standard</div>
+            <div class="price-name">Single Thumbnail</div>
+            <div class="price-num">$45</div>
+            <div class="price-desc">Full custom thumbnail built for mobile readability, strong contrast, and click appeal.</div>
+          </div>
+          <a class="btn btn-secondary" href="mailto:redqyb@gmail.com?subject=Single%20Thumbnail%20(%2445)">Book Single</a>
+        </div>
+
+        <div class="price-card">
+          <div>
+            <div class="price-tag">Best Value • $40 each</div>
+            <div class="price-name">4-Thumbnail Pack</div>
+            <div class="price-num">$160</div>
+            <div class="price-desc">Consistent series branding and priority 24–48h turnaround for weekly uploads.</div>
+          </div>
+          <a class="btn btn-secondary" href="mailto:redqyb@gmail.com?subject=4-Thumbnail%20Pack%20(%24160)">Book 4-Pack</a>
+        </div>
+      </div>
+
+      <div class="addons-box">
+        <div>
+          <h3>💡 A/B Testing Add-ons (YouTube Test &amp; Compare)</h3>
+          <p>Different angles, headline hooks, or color treatments built on your main concept.</p>
+        </div>
+        <div class="addon-pills">
+          <div class="addon-pill">A/B Test (+1 variation)<span>+$20</span></div>
+          <div class="addon-pill">A/B/C Test (+2 variations)<span>+$35</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="contact-card">
+        <div class="contact-left">
+          <img src="assets/avatar.png" alt="Vladimir Kharlov">
+          <div>
+            <h2>Let’s work on your next video</h2>
+            <p>Send a video topic or rough title — happy to suggest a visual concept.</p>
+          </div>
+        </div>
+        <div class="contact-actions">
+          <a class="btn btn-primary" href="mailto:redqyb@gmail.com?subject=YouTube%20Thumbnail%20Inquiry">Email: redqyb@gmail.com</a>
+          <button class="btn btn-secondary" type="button" id="copyEmailBtn">Copy Email</button>
+          <a class="btn btn-secondary" href="https://t.me/Vladimir_Kharlov" target="_blank" rel="noopener">Telegram</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Vladimir Kharlov — YouTube Thumbnail Design Portfolio
+    </div>
+  </footer>
+
+  <div class="modal" id="lightboxModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-bar">
+        <div class="modal-title" id="modalTitle">Preview</div>
+        <div class="modal-controls">
+          <button class="tab-btn active" type="button" id="btnFull">Full 16:9</button>
+          <button class="tab-btn" type="button" id="btnYt">Mobile Feed</button>
+          <button class="tab-btn" type="button" id="btnAnim" style="display:none;">Build Animation</button>
+          <button class="close-btn" type="button" id="btnClose">✕</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="modal-full" id="viewFull">
+          <img id="modalImg" src="" alt="">
+        </div>
+        <div class="yt-sim" id="viewYt">
+          <div class="yt-sim-label">Mobile YouTube Feed Simulation</div>
+          <div class="yt-card-img">
+            <img id="ytImg" src="" alt="">
+            <span class="yt-time">14:28</span>
+          </div>
+          <div class="yt-meta">
+            <div class="yt-av"></div>
+            <div>
+              <div class="yt-vid-title" id="ytTitle">Video Title</div>
+              <div class="yt-vid-sub">Your Channel • 84K views • 1 day ago</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById('lightboxModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalImg = document.getElementById('modalImg');
+    const ytImg = document.getElementById('ytImg');
+    const ytTitle = document.getElementById('ytTitle');
+    const viewFull = document.getElementById('viewFull');
+    const viewYt = document.getElementById('viewYt');
+    const btnFull = document.getElementById('btnFull');
+    const btnYt = document.getElementById('btnYt');
+    const btnAnim = document.getElementById('btnAnim');
+    const btnClose = document.getElementById('btnClose');
+
+    let currentStatic = '';
+    let currentAnim = '';
+
+    function setTab(mode) {
+      btnFull.classList.toggle('active', mode === 'full');
+      btnYt.classList.toggle('active', mode === 'yt');
+      btnAnim.classList.toggle('active', mode === 'anim');
+      viewFull.style.display = mode === 'yt' ? 'none' : 'block';
+      viewYt.style.display = mode === 'yt' ? 'block' : 'none';
+      if (mode === 'anim' && currentAnim) modalImg.src = currentAnim;
+      if (mode === 'full') modalImg.src = currentStatic;
+    }
+
+    document.querySelectorAll('.thumb-card, .analytics-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        currentStatic = card.dataset.src;
+        currentAnim = card.dataset.anim || '';
+        const title = card.dataset.title || 'Preview';
+        const showYt = card.dataset.yt === 'true';
+
+        modalTitle.textContent = title;
+        modalImg.src = currentStatic;
+        ytImg.src = currentStatic;
+        ytTitle.textContent = title;
+
+        btnYt.style.display = showYt ? 'inline-block' : 'none';
+        btnAnim.style.display = currentAnim ? 'inline-block' : 'none';
+        setTab('full');
+        modal.classList.add('open');
+      });
+    });
+
+    btnFull.addEventListener('click', () => setTab('full'));
+    btnYt.addEventListener('click', () => setTab('yt'));
+    btnAnim.addEventListener('click', () => setTab('anim'));
+    btnClose.addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.remove('open');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') modal.classList.remove('open');
+    });
+
+    const copyBtn = document.getElementById('copyEmailBtn');
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('redqyb@gmail.com');
+        copyBtn.textContent = 'Copied!';
+        setTimeout(() => { copyBtn.textContent = 'Copy Email'; }, 2000);
+      } catch {
+        copyBtn.textContent = 'redqyb@gmail.com';
+      }
+    });
+  </script>
+</body>
+</html>
