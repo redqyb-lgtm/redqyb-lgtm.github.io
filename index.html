@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5VK5MXCQ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Vladimir Kharlov — YouTube Thumbnail Designer</title>
@@ -710,7 +717,7 @@
             <div class="price-name">First Test Thumbnail</div>
             <div class="price-desc">Low-risk first order to check style, quality, and workflow on one video.</div>
           </div>
-          <div class="price-num">$30</div>
+          <div class="price-num">$25</div>
         </div>
 
         <div class="price-row">
@@ -718,20 +725,28 @@
             <div class="price-name">Single Thumbnail</div>
             <div class="price-desc">Custom concept, clean cutouts, lighting, and mobile-first readability.</div>
           </div>
-          <div class="price-num">$45</div>
+          <div class="price-num">$35</div>
         </div>
 
         <div class="price-row">
           <div>
             <div class="price-name">4-Thumbnail Pack</div>
-            <div class="price-desc">$40 per thumbnail — ideal for weekly uploads and consistent channel branding.</div>
+            <div class="price-desc">$30 per thumbnail — ideal for weekly uploads and consistent channel branding.</div>
           </div>
-          <div class="price-num">$160</div>
+          <div class="price-num">$120</div>
+        </div>
+
+        <div class="price-row">
+          <div>
+            <div class="price-name">8-Thumbnail Pack</div>
+            <div class="price-desc">$25 per thumbnail — best fit for active channels, podcasts, and agencies.</div>
+          </div>
+          <div class="price-num">$200</div>
         </div>
       </div>
 
       <div class="pricing-footer">
-        <span class="pricing-note">A/B test variations (alternate headline, crop, or color) available from +$15.</span>
+        <span class="pricing-note">A/B test variations (alternate headline, crop, or color) available from +$10.</span>
         <a class="btn btn-primary" href="mailto:redqyb@gmail.com?subject=First%20Thumbnail%20Inquiry">Request First Thumbnail</a>
       </div>
     </section>
@@ -808,6 +823,17 @@
 
     let currentMain = '';
     let currentStatic = '';
+    const leadRef = new URLSearchParams(window.location.search).get('ref') || 'direct';
+
+    function track(eventName, params) {
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', eventName, Object.assign({ lead_ref: leadRef }, params || {}));
+      }
+    }
+
+    if (leadRef !== 'direct') {
+      track('lead_visit', { page_location: window.location.href });
+    }
 
     function setTab(mode) {
       btnFull.classList.toggle('active', mode === 'full');
@@ -825,6 +851,7 @@
         currentStatic = card.dataset.static || '';
         const title = card.dataset.title || 'Preview';
         const showYt = card.dataset.yt === 'true';
+        track('thumbnail_open', { item_title: title });
 
         modalTitle.textContent = title;
         modalImg.src = currentMain;
@@ -839,7 +866,7 @@
     });
 
     btnFull.addEventListener('click', () => setTab('full'));
-    btnYt.addEventListener('click', () => setTab('yt'));
+    btnYt.addEventListener('click', () => { setTab('yt'); track('mobile_feed_preview'); });
     btnStatic.addEventListener('click', () => setTab('static'));
     btnClose.addEventListener('click', () => modal.classList.remove('open'));
     modal.addEventListener('click', (e) => {
@@ -849,8 +876,15 @@
       if (e.key === 'Escape') modal.classList.remove('open');
     });
 
+    document.querySelectorAll('a[href^="mailto:"], a[href*="t.me/"]').forEach((link) => {
+      link.addEventListener('click', () => {
+        track('contact_click', { label: link.textContent.trim() });
+      });
+    });
+
     const copyBtn = document.getElementById('copyEmailBtn');
     copyBtn.addEventListener('click', async () => {
+      track('contact_click', { label: 'Copy Email' });
       try {
         await navigator.clipboard.writeText('redqyb@gmail.com');
         copyBtn.textContent = 'Copied!';
