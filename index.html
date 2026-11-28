@@ -213,32 +213,96 @@
       white-space: nowrap;
     }
 
-    /* Analytics */
-    .analytics-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px 20px;
+    /* Analytics Compact Slider */
+    .analytics-slider {
+      max-width: 540px;
     }
-    .analytics-item { cursor: pointer; }
-    .analytics-meta {
+    .slider-viewport {
+      overflow: hidden;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0d0d0f;
+    }
+    .slider-track {
+      display: flex;
+      transition: transform 0.28s ease;
+      touch-action: pan-y;
+    }
+    .analytics-slide {
+      min-width: 100%;
+      cursor: pointer;
+    }
+    .analytics-slide img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .slider-top {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       gap: 10px;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       font-size: 13px;
     }
     .analytics-label { font-weight: 500; color: var(--text); }
     .analytics-metric { color: var(--muted); font-size: 12px; white-space: nowrap; }
-    .analytics-item img {
-      width: 100%;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      transition: border-color 0.18s ease;
+    .slider-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+      gap: 12px;
     }
-    .analytics-item:hover img { border-color: var(--border-hover); }
+    .slider-arrows {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .slider-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .slider-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-hover);
+    }
+    .slider-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .slider-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--border-hover);
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .slider-dot.active {
+      background: var(--text);
+      transform: scale(1.25);
+    }
+    .slider-count {
+      font-size: 12px;
+      color: var(--subtle);
+    }
     .analytics-note {
-      margin-top: 18px;
+      margin-top: 16px;
       font-size: 14px;
       color: var(--muted);
     }
@@ -588,40 +652,44 @@
     <section id="results">
       <div class="sec-head">
         <h2>Client Analytics (YouTube Studio)</h2>
-        <p>Reach tab screenshots from client channels, with translated metrics above each screenshot.</p>
+        <p>Reach tab screenshots from client channels (click image to zoom).</p>
       </div>
 
-      <div class="analytics-grid">
-        <div class="analytics-item" data-src="assets/studio-planfakt-75.jpg?v=3" data-title="Software Product Review — 7.5% CTR (9.7K Impressions)">
-          <div class="analytics-meta">
-            <span class="analytics-label">Software Product Review</span>
-            <span class="analytics-metric">7.5% CTR • 9.7K impressions</span>
-          </div>
-          <img src="assets/studio-planfakt-75.jpg?v=3" alt="YouTube Studio 7.5% CTR screenshot" loading="lazy">
+      <div class="analytics-slider" id="analyticsSlider">
+        <div class="slider-top">
+          <span class="analytics-label" id="sliderLabel">Software Product Review</span>
+          <span class="analytics-metric" id="sliderMetric">7.5% CTR • 9.7K impressions</span>
         </div>
 
-        <div class="analytics-item" data-src="assets/studio-funnel-72.jpg?v=3" data-title="Business Marketing Breakdown — 7.2% CTR (31.0K Impressions)">
-          <div class="analytics-meta">
-            <span class="analytics-label">Business Marketing Breakdown</span>
-            <span class="analytics-metric">7.2% CTR • 31.0K impressions</span>
+        <div class="slider-viewport">
+          <div class="slider-track" id="sliderTrack">
+            <div class="analytics-slide" data-src="assets/studio-planfakt-75.jpg?v=3" data-title="Software Product Review — 7.5% CTR (9.7K Impressions)" data-label="Software Product Review" data-metric="7.5% CTR • 9.7K impressions">
+              <img src="assets/studio-planfakt-75.jpg?v=3" alt="YouTube Studio 7.5% CTR screenshot">
+            </div>
+            <div class="analytics-slide" data-src="assets/studio-funnel-72.jpg?v=3" data-title="Business Marketing Breakdown — 7.2% CTR (31.0K Impressions)" data-label="Business Marketing Breakdown" data-metric="7.2% CTR • 31.0K impressions">
+              <img src="assets/studio-funnel-72.jpg?v=3" alt="YouTube Studio 7.2% CTR screenshot" loading="lazy">
+            </div>
+            <div class="analytics-slide" data-src="assets/studio-bitrix-57.jpg?v=3" data-title="Software Tutorial (8 Hidden Features) — 5.7% CTR (17.7K Impressions)" data-label="Software Tutorial (8 Hidden Features)" data-metric="5.7% CTR • 17.7K impressions">
+              <img src="assets/studio-bitrix-57.jpg?v=3" alt="YouTube Studio 5.7% CTR screenshot" loading="lazy">
+            </div>
+            <div class="analytics-slide" data-src="assets/studio-pik-47.jpg?v=3" data-title="Real Estate &amp; Renovation Mistakes — 4.7% CTR (7.7K Impressions)" data-label="Real Estate &amp; Renovation Mistakes" data-metric="4.7% CTR • 7.7K impressions">
+              <img src="assets/studio-pik-47.jpg?v=3" alt="YouTube Studio 4.7% CTR screenshot" loading="lazy">
+            </div>
           </div>
-          <img src="assets/studio-funnel-72.jpg?v=3" alt="YouTube Studio 7.2% CTR screenshot" loading="lazy">
         </div>
 
-        <div class="analytics-item" data-src="assets/studio-bitrix-57.jpg?v=3" data-title="Software Tutorial (8 Hidden Features) — 5.7% CTR (17.7K Impressions)">
-          <div class="analytics-meta">
-            <span class="analytics-label">Software Tutorial (8 Hidden Features)</span>
-            <span class="analytics-metric">5.7% CTR • 17.7K impressions</span>
+        <div class="slider-controls">
+          <div class="slider-arrows">
+            <button class="slider-btn" type="button" id="sliderPrev" aria-label="Previous screenshot">‹</button>
+            <button class="slider-btn" type="button" id="sliderNext" aria-label="Next screenshot">›</button>
+            <span class="slider-count" id="sliderCount">1 / 4</span>
           </div>
-          <img src="assets/studio-bitrix-57.jpg?v=3" alt="YouTube Studio 5.7% CTR screenshot" loading="lazy">
-        </div>
-
-        <div class="analytics-item" data-src="assets/studio-pik-47.jpg?v=3" data-title="Real Estate &amp; Renovation Mistakes — 4.7% CTR (7.7K Impressions)">
-          <div class="analytics-meta">
-            <span class="analytics-label">Real Estate &amp; Renovation Mistakes</span>
-            <span class="analytics-metric">4.7% CTR • 7.7K impressions</span>
+          <div class="slider-dots" id="sliderDots">
+            <button class="slider-dot active" type="button" data-idx="0" aria-label="Slide 1"></button>
+            <button class="slider-dot" type="button" data-idx="1" aria-label="Slide 2"></button>
+            <button class="slider-dot" type="button" data-idx="2" aria-label="Slide 3"></button>
+            <button class="slider-dot" type="button" data-idx="3" aria-label="Slide 4"></button>
           </div>
-          <img src="assets/studio-pik-47.jpg?v=3" alt="YouTube Studio 4.7% CTR screenshot" loading="lazy">
         </div>
       </div>
 
@@ -751,7 +819,7 @@
       if (mode === 'full') modalImg.src = currentMain;
     }
 
-    document.querySelectorAll('.thumb-item, .analytics-item').forEach((card) => {
+    document.querySelectorAll('.thumb-item, .analytics-slide').forEach((card) => {
       card.addEventListener('click', () => {
         currentMain = card.dataset.src;
         currentStatic = card.dataset.static || '';
@@ -791,6 +859,38 @@
         copyBtn.textContent = 'redqyb@gmail.com';
       }
     });
+
+    // Analytics compact slider
+    (function () {
+      const track = document.getElementById('sliderTrack');
+      const slides = Array.from(document.querySelectorAll('.analytics-slide'));
+      const dots = Array.from(document.querySelectorAll('.slider-dot'));
+      const labelEl = document.getElementById('sliderLabel');
+      const metricEl = document.getElementById('sliderMetric');
+      const countEl = document.getElementById('sliderCount');
+      let idx = 0;
+
+      function goTo(n) {
+        idx = (n + slides.length) % slides.length;
+        track.style.transform = `translateX(-${idx * 100}%)`;
+        const active = slides[idx];
+        labelEl.textContent = active.dataset.label || '';
+        metricEl.textContent = active.dataset.metric || '';
+        countEl.textContent = `${idx + 1} / ${slides.length}`;
+        dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+      }
+
+      document.getElementById('sliderPrev').addEventListener('click', () => goTo(idx - 1));
+      document.getElementById('sliderNext').addEventListener('click', () => goTo(idx + 1));
+      dots.forEach((d) => d.addEventListener('click', () => goTo(Number(d.dataset.idx))));
+
+      let startX = 0;
+      track.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+      track.addEventListener('touchend', (e) => {
+        const diff = e.changedTouches[0].clientX - startX;
+        if (Math.abs(diff) > 40) goTo(diff < 0 ? idx + 1 : idx - 1);
+      }, { passive: true });
+    })();
   </script>
 </body>
 </html>
