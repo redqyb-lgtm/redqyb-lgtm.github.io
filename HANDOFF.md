@@ -53,6 +53,9 @@ GitHub CLI на машине авторизован как `redqyb-lgtm` (scopes
 - Sitemap и robots.txt на сайте отсутствуют (проверено 01.12: оба 404). Если понадобится ускорять индексацию — создать `sitemap.xml` с единственным URL и `robots.txt` со ссылкой на него, затем отправить карту в Search Console вручную.
 - Управление сторожем: `watch_ctl` (симлинк на `~/.local/share/yt-thumbnails-tools/watch_ctl.sh`). Команды: `on`, `off`, `status`, `remove`. `off` — выключает таймер, `remove` — удаляет юниты и скрипты.
 - Уведомления сторожа: основной канал — Telegram (`secrets/telegram_bot.txt` + `secrets/telegram_chat.txt`, настройка через `telegram_setup.py`), резерв — письмо на `redqyb@gmail.com`, плюс `notify-send`. Если Telegram настроен и отправился, письмо не дублируется.
+- Telegram настроен 01.12: бот `@redqyb_watch_bot`, чат `Vladimir_Kharlov` id `491151755`. Проверка доставки прошла, сообщение id 2; тест сторожа ушёл в Telegram.
+- Общая отправка в того же бота: команда `notify "текст"` (симлинк на `~/.local/share/yt-thumbnails-tools/notify.py`). Работает для любых уведомлений без новой настройки. Ключи читает из тех же двух файлов.
+- Аватарка бота нарисована вектором: `~/.local/share/yt-thumbnails-tools/bot_avatar.svg` + `bot_avatar.png` (512x512), копия в `~/Загрузки/redqyb_watch_bot_avatar.png`. Ставится через @BotFather → `/setuserpic` (у Bot API нет метода смены аватарки). Нейросетевая генерация недоступна — на счету OpenCode нет кредитов на image-модели.
 - Секреты (ключи, `.env`, JSON сервисного аккаунта) хранить вне git и не вставлять в чат.
 
 ## Что проверить дальше
