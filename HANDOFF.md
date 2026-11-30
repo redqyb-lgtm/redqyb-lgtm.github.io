@@ -51,6 +51,8 @@ GitHub CLI на машине авторизован как `redqyb-lgtm` (scopes
 - Google Search Console: ресурс `https://redqyb-lgtm.github.io/` добавлен вручную через веб-интерфейс 01.12, подтверждён способом «HTML-файл». Файл `googlee91caf89808d382c.html` лежит в корне репозитория, задеплоен в `main` коммитом `85c0e12`, отдаётся с кодом 200. Файл удалять нельзя — иначе Google снимет подтверждение.
 - Search Console API и Site Verification API недоступны: OAuth-клиент Gemini CLI принадлежит проекту `1087654160852`, а в нём эти API выключены и включить их нельзя. OAuth-вход при этом работает: токен со scope `webmasters` + `siteverification` сохранён в `~/.config/yt-thumbnails/secrets/searchconsole_token.json`, скрипты `~/.local/share/yt-thumbnails-tools/searchconsole_auth.py` и `searchconsole.py` готовы, но команды `list/add/token/verify` вернут 403, пока API не включён в доступном проекте.
 - Sitemap и robots.txt на сайте отсутствуют (проверено 01.12: оба 404). Если понадобится ускорять индексацию — создать `sitemap.xml` с единственным URL и `robots.txt` со ссылкой на него, затем отправить карту в Search Console вручную.
+- Управление сторожем: `watch_ctl` (симлинк на `~/.local/share/yt-thumbnails-tools/watch_ctl.sh`). Команды: `on`, `off`, `status`, `remove`. `off` — выключает таймер, `remove` — удаляет юниты и скрипты.
+- Уведомления сторожа: основной канал — Telegram (`secrets/telegram_bot.txt` + `secrets/telegram_chat.txt`, настройка через `telegram_setup.py`), резерв — письмо на `redqyb@gmail.com`, плюс `notify-send`. Если Telegram настроен и отправился, письмо не дублируется.
 - Секреты (ключи, `.env`, JSON сервисного аккаунта) хранить вне git и не вставлять в чат.
 
 ## Что проверить дальше
