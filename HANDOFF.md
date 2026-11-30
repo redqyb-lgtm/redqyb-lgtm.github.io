@@ -37,6 +37,8 @@ GitHub CLI на машине авторизован как `redqyb-lgtm` (scopes
 - Порядок перед отправкой: перечитать статус строки; отправлять только строки «Готов к отправке»; после успешной отправки поставить «Отправлено (ДД.ММ)».
 - Аналитика: доступ через Apps Script-bridge, рабочий URL `https://script.google.com/macros/s/AKfycbzyR1pWtZDK5m0Oze6ZQlimOhweuaR6hbrgajRwyYpAKulCp9ZQeN2XH7NRtkyNxxQ0/exec`. GA4-свойство ID `566113203` (аккаунт `417623928`), measurement ID `G-9N1HGB24EK`, GTM `GTM-5VK5MXCQ`. Отчёт `runReport` проверен: сессии/активные пользователи за 28–30.11 (19/16, 14/10, 4/4). Старый bridge `AKfycbypl-...` не работает — использовать новый идентификатор.
 - Apps Script-проект: `Code.gs` сам делает REST-запросы с `ScriptApp.getOAuthToken()`, в `appsscript.json` declarative oauthScopes: analytics.readonly + script.external_request + userinfo.email. Analytics Data API включён через «Сервисы» (+ → Google Analytics Data API → v1beta).
+- Отчёт «только живые люди»: `~/.local/share/yt-thumbnails-tools/analytics_humans.py` (запуск через venv). Правила отсева: 800x600 (headless), 375x667/1024x1024 на mobile (эмулятор), iOS c 1920x1080, одиночный просмотр <60с без engagement, русский язык браузера = свои (флаг `--include-own` чтобы включить их обратно). Флаг `--excluded` показывает причины.
+- Анализ трафика: из ~40 сессий 27 — english-сканеры (почтовые/поисковые, датацентры Dallas/Ashburn/Netherlands), 13 — русскоязычные desktop-сессии владельца/знакомого (~10 мин, скроллы, открытие миниатюр, клики по контактам). Внешних живых людей на текущий момент 0. Geo в GA4 неверное: русскоязычные определяются как США/UK, поэтому отсекать по стране нельзя.
 - Секреты (ключи, `.env`, JSON сервисного аккаунта) хранить вне git и не вставлять в чат.
 
 ## Что проверить дальше
