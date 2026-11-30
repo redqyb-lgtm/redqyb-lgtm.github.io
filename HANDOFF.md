@@ -35,7 +35,8 @@ GitHub CLI на машине авторизован как `redqyb-lgtm` (scopes
 - Листы: `База лидов` (100 заполненных строк; статусы: «Нужен Email (/about)» — 51, «Готов к отправке» — 28, «Отправлено (28.11)» — 20), `Шаблоны писем`, `YT Jobs (Тёплые)`.
 - Столбец статуса в «База лидов» — H. Пометки вида «Отправлено (ДД.ММ)».
 - Порядок перед отправкой: перечитать статус строки; отправлять только строки «Готов к отправке»; после успешной отправки поставить «Отправлено (ДД.ММ)».
-- Аналитика: доступ через Apps Script-bridge (включён Analytics Data API), URL `https://script.google.com/macros/s/AKfycbypl-Rb7FY0nLx7Elf-Y4VsIsxPgAIP26_aDtYdUaEevlmtA6WA-RbNz4KXjuq5IkN71w/exec`, тест `ping` прошёл. Нужен числовой ID GA4-свойства для отчётов; measurement ID сайта `G-9N1HGB24EK` (GTM-5VK5MXCQ).
+- Аналитика: доступ через Apps Script-bridge, рабочий URL `https://script.google.com/macros/s/AKfycbzyR1pWtZDK5m0Oze6ZQlimOhweuaR6hbrgajRwyYpAKulCp9ZQeN2XH7NRtkyNxxQ0/exec`. GA4-свойство ID `566113203` (аккаунт `417623928`), measurement ID `G-9N1HGB24EK`, GTM `GTM-5VK5MXCQ`. Отчёт `runReport` проверен: сессии/активные пользователи за 28–30.11 (19/16, 14/10, 4/4). Старый bridge `AKfycbypl-...` не работает — использовать новый идентификатор.
+- Apps Script-проект: `Code.gs` сам делает REST-запросы с `ScriptApp.getOAuthToken()`, в `appsscript.json` declarative oauthScopes: analytics.readonly + script.external_request + userinfo.email. Analytics Data API включён через «Сервисы» (+ → Google Analytics Data API → v1beta).
 - Секреты (ключи, `.env`, JSON сервисного аккаунта) хранить вне git и не вставлять в чат.
 
 ## Что проверить дальше
