@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://redqyb-lgtm.github.io/sitemap.xml
