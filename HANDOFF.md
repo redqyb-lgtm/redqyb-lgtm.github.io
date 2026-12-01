@@ -4,8 +4,8 @@
 
 ## Проект
 
-- Сайт-портфолио обложек для YouTube: `https://github.com/redqyb-lgtm/redqyb-lgtm.github.io` (GitHub Pages, публичный).
-- Статический сайт: `index.html` + `assets/`. Заявки идут через `mailto:redqyb@gmail.com` и Telegram `https://t.me/Vladimir_Kharlov`.
+- Сайт-портфолио обложек для YouTube: **ONLY thumbs** (`https://github.com/redqyb-lgtm/redqyb-lgtm.github.io`, планируется переезд на `https://theonlythumbs.github.io/` с редиректом со старого URL).
+- Статический сайт: `index.html` + `assets/` (`assets/only-thumbs-logo.png`, акцент `#ff420e` + тёмный монохром, личное фото `assets/avatar.png` в блоке Contact). Контакты на сайте: `mailto:theonlythumbs@gmail.com` и Telegram `https://t.me/Vladimir_Kharlov`.
 - Кода, связанного с Google Sheets, в репозитории нет. Таблица и настройки рассылки живут вне репозитория.
 
 ## Рабочие копии
@@ -28,7 +28,10 @@ GitHub CLI на машине авторизован как `redqyb-lgtm` (scopes
 
 - **В один момент отправитель только один.** Если рассылку ведёт Antigravity, OpenCode только читает таблицу и не меняет столбцы статусов. При передаче эстафеты владелец явно говорит: «рассылка теперь твоя» / «рассылка теперь моя».
 - Перед отправкой обязательно перечитать текущий статус строки: два агента не должны отправить одно и то же письмо дважды.
-- Gmail: доступ через OAuth-токен, сохранён локально вне git (`~/.config/yt-thumbnails/secrets/gmail_token.json`). Тестовая отправка redqyb → redqyb выполнена успешно, id `1a22b69922b73f5a`.
+- Gmail: общий модуль `~/.local/share/yt-thumbnails-tools/mail_client.py` поддерживает два ящика:
+  - `redqyb@gmail.com` (`~/.config/yt-thumbnails/secrets/gmail_token.json`) — старые 62 цепочки, приём ответов и follow-up;
+  - `theonlythumbs@gmail.com` (`~/.config/yt-thumbnails/secrets/gmail_token_theonlythumbs.json`) — новая почта для свежих рассылок (как только авторизована через `auth_setup.py --account theonlythumbs`, `send_batch.py`/`send_hot.py`/`send_one.py` автоматически берут её по умолчанию; для старых веток указывать `--account redqyb`).
+- Сторож ответов `reply_watch.py` автоматически проверяет все авторизованные ящики (`redqyb@gmail.com` + `theonlythumbs@gmail.com`) и шлёт ответы в `@redqyb_watch_bot` с указанием ящика.
 - Прямой SMTP с этой машины не работает (порт 587 обрывается сразу после подключения), поэтому письма отправляются через Gmail API.
 - Sheets: доступ через OAuth-токен, сохранён локально вне git (`~/.config/yt-thumbnails/secrets/sheets_token.json`).
 - Таблица: `YouTube US Outreach — База рассылки`, ID `1NL87zuCvHY2K977FPf9ZgxJ9anXoqpeah6vtkOxgNzU`.

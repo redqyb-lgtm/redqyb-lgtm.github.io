@@ -10,11 +10,14 @@
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Vladimir Kharlov — YouTube Thumbnail Designer</title>
-  <meta name="description" content="YouTube thumbnail designer with 16 years of graphic design experience. Clean visual storytelling and high-contrast thumbnails for creators and teams.">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1">
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png?v=1">
-  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=1">
+  <title>ONLY thumbs — YouTube Thumbnail Design</title>
+  <meta name="description" content="ONLY thumbs by Vladimir Kharlov — YouTube thumbnail design studio with 16 years of graphic design experience. Designed to get noticed.">
+  <meta property="og:title" content="ONLY thumbs — Designed to Get Noticed">
+  <meta property="og:description" content="High-contrast YouTube thumbnails for creators and production teams, averaging 5–7% CTR on client channels.">
+  <meta property="og:image" content="assets/only-thumbs-logo.png?v=4">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=4">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png?v=4">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=4">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -28,6 +31,8 @@
       --text: #f4f4f5;
       --muted: #a1a1aa;
       --subtle: #71717a;
+      --accent: #ff420e;
+      --accent-hover: #e63909;
       --radius: 10px;
       --max-w: 1080px;
     }
@@ -77,11 +82,17 @@
       letter-spacing: -0.01em;
     }
     .brand img {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
       object-fit: cover;
-      border: 1px solid var(--border-hover);
+      border: 1px solid rgba(255, 66, 14, 0.35);
+    }
+    .brand-only {
+      color: var(--muted);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      font-size: 13px;
     }
     .nav-links {
       display: flex;
@@ -111,10 +122,10 @@
       transition: background 0.15s ease, border-color 0.15s ease;
     }
     .btn-primary {
-      background: var(--text);
-      color: var(--bg);
+      background: var(--accent);
+      color: #ffffff;
     }
-    .btn-primary:hover { background: #e4e4e7; }
+    .btn-primary:hover { background: var(--accent-hover); }
     .btn-secondary {
       background: var(--surface);
       border-color: var(--border);
@@ -129,6 +140,24 @@
     .hero {
       padding: 64px 0 36px;
       border-bottom: 1px solid var(--border);
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .hero-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
     }
     .hero h1 {
       font-size: clamp(30px, 4.5vw, 46px);
@@ -309,7 +338,7 @@
       transition: background 0.15s ease, transform 0.15s ease;
     }
     .slider-dot.active {
-      background: var(--text);
+      background: var(--accent);
       transform: scale(1.25);
     }
     .slider-count {
@@ -350,6 +379,9 @@
       font-weight: 700;
       color: var(--text);
       white-space: nowrap;
+    }
+    .price-row.featured .price-num {
+      color: var(--accent);
     }
     .pricing-footer {
       margin-top: 18px;
@@ -527,8 +559,8 @@
   <header>
     <div class="container nav">
       <a href="#" class="brand">
-        <img src="assets/avatar.png?v=3" alt="Vladimir Kharlov">
-        <span>Vladimir Kharlov</span>
+        <img src="assets/only-thumbs-logo.png?v=4" alt="ONLY thumbs">
+        <span><span class="brand-only">ONLY</span> thumbs</span>
       </a>
       <nav class="nav-links">
         <a href="#portfolio">Portfolio</a>
@@ -538,16 +570,17 @@
       </nav>
       <div class="nav-actions">
         <a class="btn btn-secondary" href="https://t.me/Vladimir_Kharlov" target="_blank" rel="noopener">Telegram</a>
-        <a class="btn btn-primary" href="mailto:redqyb@gmail.com?subject=YouTube%20Thumbnail%20Project">Email</a>
+        <a class="btn btn-primary" href="mailto:theonlythumbs@gmail.com?subject=YouTube%20Thumbnail%20Project">Email</a>
       </div>
     </div>
   </header>
 
   <main class="container">
     <section class="hero">
+      <div class="hero-eyebrow"><span class="hero-dot"></span>ONLY thumbs • Designed to get noticed</div>
       <h1>YouTube Thumbnails Built to Earn the Click.</h1>
       <p>
-        Hi, I’m Vladimir — a graphic designer with 16 years of experience. I design clear, high-contrast YouTube thumbnails for creators and production teams, averaging 5–7% CTR on client channels.
+        Hi, I’m Vladimir — founder of ONLY thumbs and graphic designer with 16 years of experience. I design clear, high-contrast YouTube thumbnails for creators and production teams, averaging 5–7% CTR on client channels.
       </p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#portfolio">View Work</a>
@@ -724,7 +757,7 @@
       </div>
 
       <div class="pricing-list">
-        <div class="price-row">
+        <div class="price-row featured">
           <div>
             <div class="price-name">First Test Thumbnail</div>
             <div class="price-desc">One-time $20 intro order to check style, quality, and workflow on one video.</div>
@@ -759,7 +792,7 @@
 
       <div class="pricing-footer">
         <span class="pricing-note">A/B test variations (alternate headline, crop, or color) available from +$10.</span>
-        <a class="btn btn-primary" href="mailto:redqyb@gmail.com?subject=First%20Thumbnail%20Inquiry">Request First Thumbnail</a>
+        <a class="btn btn-primary" href="mailto:theonlythumbs@gmail.com?subject=First%20Thumbnail%20Inquiry">Request First Thumbnail</a>
       </div>
     </section>
 
@@ -769,11 +802,11 @@
           <img src="assets/avatar.png?v=3" alt="Vladimir Kharlov">
           <div>
             <h2>Let’s work on your next video</h2>
-            <p>Send a video topic or rough title — happy to suggest a visual concept.</p>
+            <p>Vladimir Kharlov · ONLY thumbs — send a video topic or rough title for a visual concept.</p>
           </div>
         </div>
         <div class="contact-actions">
-          <a class="btn btn-primary" href="mailto:redqyb@gmail.com?subject=YouTube%20Thumbnail%20Inquiry">Email: redqyb@gmail.com</a>
+          <a class="btn btn-primary" href="mailto:theonlythumbs@gmail.com?subject=YouTube%20Thumbnail%20Inquiry">Email: theonlythumbs@gmail.com</a>
           <button class="btn btn-secondary" type="button" id="copyEmailBtn">Copy Email</button>
           <a class="btn btn-secondary" href="https://t.me/Vladimir_Kharlov" target="_blank" rel="noopener">Telegram</a>
         </div>
@@ -783,7 +816,7 @@
 
   <footer>
     <div class="container">
-      Vladimir Kharlov — YouTube Thumbnail Design
+      ONLY thumbs — YouTube Thumbnail Design by Vladimir Kharlov
     </div>
   </footer>
 
@@ -898,11 +931,11 @@
     copyBtn.addEventListener('click', async () => {
       track('contact_click', { label: 'Copy Email' });
       try {
-        await navigator.clipboard.writeText('redqyb@gmail.com');
+        await navigator.clipboard.writeText('theonlythumbs@gmail.com');
         copyBtn.textContent = 'Copied!';
         setTimeout(() => { copyBtn.textContent = 'Copy Email'; }, 2000);
       } catch {
-        copyBtn.textContent = 'redqyb@gmail.com';
+        copyBtn.textContent = 'theonlythumbs@gmail.com';
       }
     });
 
